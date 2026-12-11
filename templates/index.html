@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Автомобили с пробегом{% endblock %}
+{% block head %}
+  <script src="/js/currency.js" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="hero">
+      <h1>Автомобили с пробегом: найдите свой по бюджету, году и пробегу</h1>
+      <p>В каталоге {{ total }} проверенных машин. Отфильтруйте по цене, сравните две-три модели в одной таблице и выберите подходящую.</p>
+      <p><a class="button" href="/catalog.html">Открыть каталог</a></p>
+    </section>
+    <section>
+      <h2>Свежие поступления</h2>
+      <div class="cards">
+      {% for car in cars %}
+      <article class="card">
+        <img src="/cars/{{ car.image | urlencode }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400" loading="lazy">
+        <div class="card-body">
+          <h3><a href="/car-{{ car.id }}.html">{{ car.name }}, {{ car.year }}</a></h3>
+          <p class="meta">{{ car.km | rub }} км · {{ car.gearbox }} · {{ car.fuel }}</p>
+          <p class="price" data-price="{{ car.price }}">{{ car.price | rub }} ₽</p>
+        </div>
+      </article>
+      {% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>Как выбрать автомобиль</h2>
+      <ol>
+        <li>Задайте максимальный бюджет, минимальный год и допустимый пробег в каталоге.</li>
+        <li>Добавьте понравившиеся модели в сравнение.</li>
+        <li>Войдите в кабинет и запишитесь на осмотр.</li>
+      </ol>
+    </section>
+{% endblock %}

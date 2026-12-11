@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block head %}
+  <script src="/js/api.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/inspections.js" defer></script>
+{% endblock %}
+{% block content %}
+    <h1>Личный кабинет</h1>
+    <section>
+      <h2>Профиль</h2>
+      <p>Имя: {{ user.name }}<br>Почта: {{ user.email }}</p>
+      <button type="button" id="logout-button" class="button button-secondary">Выйти</button>
+    </section>
+    <section>
+      <h2>Мои записи на осмотр</h2>
+      {% if inspections %}
+      <div class="table-wrap">
+        <table>
+          <caption>Записи на осмотр</caption>
+          <thead><tr><th scope="col">Дата</th><th scope="col">Автомобиль</th><th scope="col">Комментарий</th><th scope="col">Действие</th></tr></thead>
+          <tbody>
+          {% for i in inspections %}
+            <tr>
+              <td>{{ i.visit_date }}</td>
+              <td><a href="/car-{{ i.car_id }}.html">{{ i.name }}, {{ i.year }}</a></td>
+              <td>{{ i.comment }}</td>
+              <td><button type="button" class="button button-secondary delete-inspection" data-id="{{ i.id }}">Отменить</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p>Записей пока нет. Выберите автомобиль в <a href="/catalog.html">каталоге</a> и запишитесь на осмотр.</p>
+      {% endif %}
+    </section>
+{% endblock %}

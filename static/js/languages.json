@@ -1,0 +1,5 @@
+{
+  "ru": { "name": "Русский", "locale": "ru-RU", "currency": "RUB" },
+  "en": { "name": "English", "locale": "en-US", "currency": "USD" },
+  "fr": { "name": "Français", "locale": "fr-FR", "currency": "EUR" }
+}

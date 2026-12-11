@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ car.name }}, {{ car.year }}{% endblock %}
+{% block head %}
+  <script src="/js/currency.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/inspections.js" defer></script>
+{% endblock %}
+{% block content %}
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="/catalog.html">Каталог</a> / {{ car.name }}
+    </nav>
+    <article class="item">
+      <h1>{{ car.name }}, {{ car.year }}</h1>
+      <figure>
+        <img src="/cars/{{ car.image | urlencode }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400">
+        <figcaption>{{ car.name }}, {{ car.color }}</figcaption>
+      </figure>
+      <div class="item-info">
+        <p class="price" data-price="{{ car.price }}">{{ car.price | rub }} ₽</p>
+        <h2>Характеристики</h2>
+        <dl class="specs">
+            <dt>Год выпуска</dt><dd>{{ car.year }}</dd>
+            <dt>Пробег</dt><dd>{{ car.km | rub }} км</dd>
+            <dt>Кузов</dt><dd>{{ car.body }}</dd>
+            <dt>Двигатель</dt><dd>{{ car.engine }}</dd>
+            <dt>Топливо</dt><dd>{{ car.fuel }}</dd>
+            <dt>Коробка передач</dt><dd>{{ car.gearbox }}</dd>
+            <dt>Цвет</dt><dd>{{ car.color }}</dd>
+        </dl>
+        <h2>Описание</h2>
+        <p>{{ car.description }}</p>
+        <p>
+            <a class="button" href="/compare.html">Перейти к сравнению</a>
+            <a href="/catalog.html">Вернуться в каталог</a>
+        </p>
+        <h2>Запись на осмотр</h2>
+        {% if user %}
+        <form id="inspection-form" class="inspection-form" data-car-id="{{ car.id }}" novalidate>
+          <div class="field">
+            <label for="visit_date">Дата осмотра</label>
+            <input type="date" id="visit_date" name="visit_date" min="{{ today }}" required>
+            <p class="error" data-error-for="visit_date" hidden></p>
+          </div>
+          <div class="field">
+            <label for="comment">Комментарий (необязательно)</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="300"></textarea>
+            <p class="error" data-error-for="comment" hidden></p>
+          </div>
+          <p class="error" data-error-for="form" hidden></p>
+          <button type="submit" class="button">Записаться</button>
+        </form>
+        <p id="inspection-success" class="success" role="status" hidden>Вы записаны на осмотр. Запись есть в <a href="/profile.html">кабинете</a>.</p>
+        {% else %}
+        <p class="inline-note">Чтобы записаться на осмотр, <a href="/login.html">войдите</a> или <a href="/register.html">зарегистрируйтесь</a>.</p>
+        {% endif %}
+      </div>
+    </article>
+{% endblock %}

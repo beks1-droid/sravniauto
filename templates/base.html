@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} — SravniAuto</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/language.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/index.html">
+        <img src="/cars/logo.png" alt="SravniAuto — на главную" width="190" height="48">
+    </a>
+    <div class="language-switch">
+      <label for="language">Язык сайта</label>
+      <select id="language" aria-label="Язык / Language / Langue">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <nav class="site-nav" aria-label="Основное меню">
+      <ul>
+        {% for href, text, key in [("/index.html","Главная","home"),("/catalog.html","Каталог","catalog"),("/compare.html","Сравнение","compare"),("/contacts.html","Контакты","contacts"),("/profile.html","Кабинет","profile")] %}
+        <li><a href="{{ href }}"{% if active == key %} aria-current="page"{% endif %}>{{ text }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main>
+{% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-info">
+      <section>
+        <h2>Как нас найти</h2>
+        <address>
+          Санкт-Петербург, 1-я Красноармейская улица, д. 1/21<br>
+          <a href="tel:+78120000000">+7 (812) 000-00-00</a><br>
+          <a href="mailto:info@voenmeh.ru">info@voenmeh.ru</a>
+        </address>
+      </section>
+      <section>
+        <h2>Режим работы</h2>
+        <p>Ежедневно с 8:00 до 22:00.</p>
+      </section>
+      <p>SravniAuto — автомобили с пробегом.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Сравнение автомобилей{% endblock %}
+{% block head %}
+  <script src="/js/currency.js" defer></script>
+  <script src="/js/cars-data.js" defer></script>
+  <script src="/js/compare-store.js" defer></script>
+  <script src="/js/compare.js" defer></script>
+{% endblock %}
+{% block content %}
+    <h1>Сравнение автомобилей</h1>
+    <p id="compare-summary" tabindex="-1" aria-live="polite"></p>
+    <div class="table-wrap" id="compare-table-wrap">
+      <table>
+        <caption>Сравнение характеристик</caption>
+        <thead>
+          <tr id="compare-head-row"></tr>
+        </thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </div>
+    <form class="add-form" id="add-form">
+      <div class="field">
+        <label for="add-car">Добавить модель в сравнение</label>
+        <select id="add-car" name="car"></select>
+      </div>
+      <button type="submit" class="button" id="add-button">Добавить</button>
+      <p id="add-hint" class="add-hint"></p>
+    </form>
+    <p><a href="catalog.html">Выбрать другие модели в каталоге</a></p>
+{% endblock %}

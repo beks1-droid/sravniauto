@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block head %}
+  <script src="/js/forms.js" defer></script>
+  <script src="/js/contacts.js" defer></script>
+{% endblock %}
+{% block content %}
+    <h1>Контакты</h1>
+    <p class="slogan">Честный пробег — честная цена.</p>
+    <div class="contact-wrap">
+      <section class="contact-form">
+        <h2>Написать нам</h2>
+        <form id="contact-form" action="contacts.html" method="post" novalidate>
+          <div class="field">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+              <label for="email">Электронная почта</label>
+              <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+              <label for="msg">Сообщение</label>
+              <textarea id="msg" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="button">Отправить сообщение</button>
+        </form>
+        <p id="contact-success" class="success" role="status" hidden></p>
+      </section>
+    </div>
+    <section class="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-1">Нужно ли записываться на осмотр?</button>
+        </h3>
+        <p class="faq-answer" id="faq-1" hidden>Можно приехать в любой день с 8:00 до 22:00. Если позвонить заранее, мы забронируем Вам место на удобное Вам время.</p>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-2">Можно ли сравнить несколько машин?</button>
+        </h3>
+        <p class="faq-answer" id="faq-2" hidden>Да. На странице «Сравнение» характеристики трёх моделей собраны в одной таблице.</p>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-3">Как узнать цену в долларах или евро?</button>
+        </h3>
+        <p class="faq-answer" id="faq-3" hidden>Выберите язык сайта — цены автоматически покажутся в соответствующей валюте по курсу Центробанка РФ.</p>
+      </div>
+    </section>
+{% endblock %}

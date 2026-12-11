@@ -1,0 +1,320 @@
+/* 1. Базовые настройки */
+:root{
+    --brand: gray;
+    --ink:#1f2933;
+    --paper:#fff;
+    --muted:#4a5565;
+    --line:#cfd8df;
+    --accent:#b4390b;
+    --error:#b00020;
+    --ok:#1b5e20
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+body{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    margin:0;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:1rem;line-height:1.55;
+    color:var(--ink);
+    background:var(--paper)}
+img{
+    max-width:100%;
+    height:auto;
+    display:block}
+a{
+    color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px}
+main,.site-header,.site-footer{
+    width:100%;
+    max-width:72rem;
+    margin-inline:auto;
+    padding:1rem}
+main{
+    display:grid;
+    gap:1.5rem;
+    flex:1 0 auto}
+
+/* 2. Типографика */
+h1{
+    font-size:1.75rem;
+    line-height:1.2;
+    margin:0}
+h2{
+    font-size:1.35rem;
+    margin:0 0 .5rem}
+h3
+    {font-size:1.1rem;
+    margin:0}
+p{
+    margin:0 0 .75rem}
+.price{
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--ink)}
+.meta{
+    color:var(--muted);
+    font-size:.9rem}
+
+/* 3. Шапка и меню */
+.site-header{
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-areas:"language" "brand" "nav";
+    justify-items:center;
+    gap:.75rem 1rem}
+.site-header .logo{grid-area:brand}
+.language-switch{grid-area:language;display:flex;align-items:center;justify-self:center;gap:.5rem}
+.site-nav{grid-area:nav;justify-self:center}
+.site-nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem 1.25rem;
+    list-style:none;
+    margin:0;padding:0}
+.site-nav a{
+    display:inline-block;
+    padding:.4rem 0;
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600}
+.site-nav a[aria-current="page"]{border-bottom:3px solid var(--accent)}
+.site-footer{
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    margin-top:2rem}
+.footer-info{display:grid;gap:1rem 2rem}
+.footer-info h2{font-size:1.1rem}
+.footer-info address{font-style:normal}
+@media (min-width:600px){.footer-info{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-info>p{grid-column:1/-1}}
+
+/* 4. Компоненты */
+.hero{
+    display:grid;
+    gap:.75rem;
+    padding:1.5rem;
+    background:var(--brand);
+    color:#fff;
+    border-radius:.5rem}
+.hero a.button{
+    background:#fff;
+    color:var(--brand)}
+.button{
+    display:inline-block;
+    padding:.65rem 1.1rem;
+    border:2px solid var(--brand);
+    border-radius:.4rem;
+    background:var(--brand);
+    color:#fff;
+    font:inherit;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer}
+.button-secondary{
+    background:#fff;
+    color:var(--ink);
+    border:2px solid var(--brand)}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));
+    gap:1.25rem}
+.card{
+    display:flex;
+    flex-direction:column;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:.5rem;
+    overflow:hidden}
+.card-body{
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+    padding:1rem}
+.filter fieldset{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));
+    gap:1rem;
+    align-items:start;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:.5rem;
+    padding:1rem}
+.filter-buttons{
+    grid-column:1/-1;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.75rem}
+.filter-buttons .button{
+    min-width:9rem;
+    text-align:center}
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+    margin-bottom:.75rem}
+.filter .field{margin:0}
+input,select,textarea{
+    font:inherit;
+    padding:.5rem;
+    border:1px solid #6b7785;
+    border-radius:.3rem;
+    max-width:100%}
+.crumbs{color:var(--muted)}
+.item{
+    display:grid;
+    gap:1.25rem}
+.item h1{grid-column:1/-1}
+.item figure{margin:0}
+.item figcaption{
+    color:var(--muted);
+    font-size:.9rem}
+.specs{
+    display:grid;
+    grid-template-columns:max-content 1fr;
+    gap:.35rem 1rem;
+    margin:0 0 1rem}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.table-wrap{
+    overflow-x:auto;
+    background:#fff;
+    border:1px solid var(--line)}
+table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:30rem}
+caption{
+    text-align:left;
+    padding:.75rem;
+    font-weight:700}
+th,td{
+    padding:.6rem .75rem;
+    text-align:left;
+    border-top:1px solid var(--line)}
+.slogan{
+    font-size:1.15rem;
+    color:var(--muted)}
+address{
+    font-style:normal;
+    margin-bottom:1rem}
+
+/* 5. Формы: ошибки и сообщения (ПР 2) */
+.error{
+    margin:0;
+    font-size:.9rem;
+    color:var(--error)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{
+    border:2px solid var(--error)}
+.success{
+    margin-top:1rem;
+    padding:.75rem 1rem;
+    border:1px solid var(--ok);
+    border-radius:.4rem;
+    background:#e8f5e9;
+    color:var(--ok)}
+.empty{
+    padding:1rem;
+    border:1px dashed var(--muted);
+    border-radius:.5rem}
+
+/* 6. Блок добавления модели к сравнению */
+.add-form{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:end;
+    gap:.5rem 1rem;
+    padding:1rem;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:.5rem}
+.add-form .field,
+.add-form p{margin:0}
+
+/* 7. Раскрывающиеся вопросы (ПР 2) */
+.faq-item{
+    border-top:1px solid var(--line)}
+.faq-question{
+    width:100%;
+    padding:.75rem 2rem .75rem 0;
+    border:0;
+    background:none;
+    color:var(--ink);
+    font:inherit;
+    font-weight:600;
+    text-align:left;
+    cursor:pointer;
+    position:relative}
+.faq-question::after{
+    content:"+";
+    position:absolute;
+    right:.5rem;
+    top:.75rem}
+.faq-question[aria-expanded="true"]::after{content:"–"}
+.faq-answer{
+    padding-bottom:.5rem}
+
+/* 8. Уточнения для широких экранов */
+@media (min-width:600px){
+  .site-header{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"brand language" "nav nav";
+    align-items:center}
+  .site-header .logo{justify-self:start}
+  .language-switch{justify-self:end}
+  .site-nav{justify-self:center}
+  h1{font-size:2.25rem}
+  .hero{padding:2.5rem}
+}
+@media (min-width:1000px){
+  .site-header{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand nav language";
+    align-items:center}
+  .site-header .logo{justify-self:start}
+  .site-nav{justify-self:center}
+  .site-nav ul{flex-wrap:nowrap;gap:.5rem 1rem}
+  .language-switch{justify-self:end}
+}
+@media (min-width:800px){
+  .item{grid-template-columns:1fr 1fr}
+}
+
+/* 9. Сравнение: кнопки и форма добавления (ПР 2) */
+.compare-toggle{
+    margin-top:.5rem;
+    align-self:flex-start}
+.compare-bar{margin:0}
+.link-button{
+    display:block;
+    margin-top:.25rem;
+    padding:0;
+    border:0;
+    background:none;
+    color:var(--ink);
+    font:inherit;
+    font-size:.9rem;
+    font-weight:400;
+    text-decoration:underline;
+    cursor:pointer}
+.add-hint{
+    flex-basis:100%;
+    font-size:.9rem;
+    color:var(--muted)}
+
+/* 10. Вход, регистрация, кабинет (ПР 3) */
+.auth{max-width:28rem}
+.auth form,.inspection-form{display:grid;gap:.25rem}
+.inline-note{color:var(--muted)}
+
+/* 11. Форма и контактная информация */
+.contact-wrap{display:grid;justify-items:center}
+.contact-form{width:100%;max-width:32rem}
+.contact-form h2{text-align:center}
+
+/* 12. Выбор языка в отдельной верхней строке */
+.language-switch select{padding:.3rem .5rem}
+.language-switch label{font-weight:600}
