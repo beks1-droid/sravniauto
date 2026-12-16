@@ -14,7 +14,7 @@
       <div class="cards">
       {% for car in cars %}
       <article class="card">
-        <img src="/cars/{{ car.image | urlencode }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400" loading="lazy">
+        <img src="/cars/{{ car.image | path_segment }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400" loading="lazy">
         <div class="card-body">
           <h3><a href="/car-{{ car.id }}.html">{{ car.name }}, {{ car.year }}</a></h3>
           <p class="meta">{{ car.km | rub }} км · {{ car.gearbox }} · {{ car.fuel }}</p>

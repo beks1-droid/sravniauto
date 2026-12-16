@@ -3,6 +3,7 @@
 {% block head %}
   <script src="/js/currency.js" defer></script>
   <script src="/js/cars-data.js" defer></script>
+  <script src="/js/algorithms.js" defer></script>
   <script src="/js/compare-store.js" defer></script>
   <script src="/js/compare.js" defer></script>
 {% endblock %}
@@ -24,6 +25,7 @@
         <select id="add-car" name="car"></select>
       </div>
       <button type="submit" class="button" id="add-button">Добавить</button>
+      <button type="button" class="button button-secondary" id="clear-compare">Очистить сравнение</button>
       <p id="add-hint" class="add-hint"></p>
     </form>
     <p><a href="catalog.html">Выбрать другие модели в каталоге</a></p>

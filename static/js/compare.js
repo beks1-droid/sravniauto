@@ -88,6 +88,7 @@ function renderCompare() {
 
   summaryText.textContent = summaryMessages[cars.length];
   tableWrap.hidden = cars.length === 0;
+  document.getElementById("clear-compare").disabled = cars.length === 0;
   renderTable(cars);
   renderAddForm(cars);
 }
@@ -106,4 +107,4 @@ function handleRemove(id) {
 }
 
 addForm.addEventListener("submit", handleAdd);
-renderCompare();
+watchComparison(renderCompare);

@@ -9,8 +9,30 @@
     <h1>Личный кабинет</h1>
     <section>
       <h2>Профиль</h2>
-      <p>Имя: {{ user.name }}<br>Почта: {{ user.email }}</p>
-      <button type="button" id="logout-button" class="button button-secondary">Выйти</button>
+      <p><span>Имя:</span> <span translate="no">{{ user.name }}</span><br><span>Почта:</span> <span translate="no">{{ user.email }}</span></p>
+      <button type="button" id="logout-button" class="button button-secondary">Выйти в этом браузере</button>
+      <p class="error" role="alert" id="logout-error" hidden></p>
+    </section>
+    <section class="auth">
+      <details>
+        <summary>Сменить пароль</summary>
+        <p class="inline-note">После смены пароля потребуется войти заново на всех устройствах.</p>
+        <form id="password-form" method="post">
+          <input type="hidden" name="username" autocomplete="username" value="{{ user.email }}">
+          <div class="field">
+            <label for="current-password">Текущий пароль</label>
+            <input id="current-password" type="password" name="current_password" autocomplete="current-password" required>
+            <p class="error" data-error-for="current_password" hidden></p>
+          </div>
+          <div class="field">
+            <label for="new-password">Новый пароль (от 8 символов)</label>
+            <input id="new-password" type="password" name="new_password" autocomplete="new-password" required minlength="8">
+            <p class="error" data-error-for="new_password" hidden></p>
+          </div>
+          <p class="error" role="alert" data-error-for="form" hidden></p>
+          <button type="submit" class="button">Сохранить пароль</button>
+        </form>
+      </details>
     </section>
     <section>
       <h2>Мои записи на осмотр</h2>
@@ -18,14 +40,20 @@
       <div class="table-wrap">
         <table>
           <caption>Записи на осмотр</caption>
-          <thead><tr><th scope="col">Дата</th><th scope="col">Автомобиль</th><th scope="col">Комментарий</th><th scope="col">Действие</th></tr></thead>
+          <thead><tr><th scope="col">Дата</th><th scope="col">Автомобиль</th><th scope="col">Телефон</th><th scope="col">Статус</th><th scope="col">Комментарий</th><th scope="col">Действие</th></tr></thead>
           <tbody>
           {% for i in inspections %}
             <tr>
               <td>{{ i.visit_date }}</td>
               <td><a href="/car-{{ i.car_id }}.html">{{ i.name }}, {{ i.year }}</a></td>
-              <td>{{ i.comment }}</td>
+              <td translate="no">{{ i.phone or "—" }}</td>
+              <td>{{ "Новая" if i.status == "new" else "Отменена" }}</td>
+              <td class="user-text" translate="no">{{ i.comment }}</td>
+              {% if i.status == "new" %}
               <td><button type="button" class="button button-secondary delete-inspection" data-id="{{ i.id }}">Отменить</button></td>
+              {% else %}
+              <td>—</td>
+              {% endif %}
             </tr>
           {% endfor %}
           </tbody>
@@ -34,5 +62,17 @@
       {% else %}
       <p>Записей пока нет. Выберите автомобиль в <a href="/catalog.html">каталоге</a> и запишитесь на осмотр.</p>
       {% endif %}
+    </section>
+    <section>
+      <h2>Мои обращения</h2>
+      {% for item in messages %}
+      <article class="message">
+        <p class="meta" translate="no">{{ item.created_at }} UTC · {{ item.email }}</p>
+        <p class="user-text" translate="no">{{ item.message }}</p>
+      </article>
+      {% else %}
+      <p>Обращений пока нет.</p>
+      {% endfor %}
+      <a href="/contacts.html">Написать нам</a>
     </section>
 {% endblock %}

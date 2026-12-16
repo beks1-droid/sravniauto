@@ -33,8 +33,12 @@ function getMessageError(value) {
   return "";
 }
 
-function handleContactSubmit(event) {
+async function handleContactSubmit(event) {
   event.preventDefault();
+  const button = contactForm.querySelector("button");
+  if (button.disabled) return;
+  successMessage.hidden = true;
+  clearServerErrors(contactForm);
 
   // Проверяем все три поля сразу, чтобы показать все ошибки, а не только первую
   const nameOk = checkField(nameInput, getNameError(nameInput.value));
@@ -47,9 +51,19 @@ function handleContactSubmit(event) {
     return;
   }
 
-  successMessage.textContent = "Спасибо, " + nameInput.value.trim() + "! Сообщение принято.";
-  successMessage.hidden = false;
-  contactForm.reset();
+  button.disabled = true;
+  try {
+    await api("/api/messages", "POST", {
+      name: nameInput.value, email: emailInput.value, message: messageInput.value
+    });
+    successMessage.textContent = "Сообщение принято.";
+    successMessage.hidden = false;
+    contactForm.reset();
+  } catch (error) {
+    showServerError(contactForm, error.detail);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 contactForm.addEventListener("submit", handleContactSubmit);

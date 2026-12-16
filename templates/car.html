@@ -12,7 +12,7 @@
     <article class="item">
       <h1>{{ car.name }}, {{ car.year }}</h1>
       <figure>
-        <img src="/cars/{{ car.image | urlencode }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400">
+        <img src="/cars/{{ car.image | path_segment }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400">
         <figcaption>{{ car.name }}, {{ car.color }}</figcaption>
       </figure>
       <div class="item-info">
@@ -35,11 +35,16 @@
         </p>
         <h2>Запись на осмотр</h2>
         {% if user %}
-        <form id="inspection-form" class="inspection-form" data-car-id="{{ car.id }}" novalidate>
+        <form method="post" id="inspection-form" class="inspection-form" data-car-id="{{ car.id }}" novalidate>
           <div class="field">
-            <label for="visit_date">Дата осмотра</label>
+            <label for="visit_date">Дата осмотра (МСК)</label>
             <input type="date" id="visit_date" name="visit_date" min="{{ today }}" required>
             <p class="error" data-error-for="visit_date" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30" placeholder="+7 (999) 123-45-67" required>
+            <p class="error" data-error-for="phone" hidden></p>
           </div>
           <div class="field">
             <label for="comment">Комментарий (необязательно)</label>

@@ -7,7 +7,10 @@
 {% block content %}
     <section class="auth">
       <h1>{{ "Регистрация" if mode == "register" else "Вход" }}</h1>
-      <form id="auth-form" data-mode="{{ mode }}" novalidate>
+      {% if mode == "login" and request.query_params.get("changed") == "1" %}
+      <p role="status" class="success">Пароль изменён. Войдите с новым паролем.</p>
+      {% endif %}
+      <form method="post" id="auth-form" data-mode="{{ mode }}" novalidate>
         {% if mode == "register" %}
         <div class="field">
           <label for="name">Имя</label>

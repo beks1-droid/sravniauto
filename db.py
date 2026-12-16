@@ -4,7 +4,7 @@ import sqlite3
 
 DB_PATH = os.environ.get("DB_PATH", "sravniauto.db")
 
-# Три основные таблицы со связями + таблица сессий (хранит, кто вошёл).
+# Таблицы создаются при первом запуске. Старые базы обновляет migrate_inspections.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -32,7 +32,17 @@ CREATE TABLE IF NOT EXISTS inspections (
     user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     car_id     INTEGER NOT NULL REFERENCES cars(id)  ON DELETE CASCADE,
     visit_date TEXT NOT NULL,
+    phone      TEXT NOT NULL DEFAULT '',
+    status     TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new', 'cancelled')),
     comment    TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS messages (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    name       TEXT NOT NULL,
+    email      TEXT NOT NULL,
+    message    TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS sessions (
@@ -75,9 +85,28 @@ def get_db():
     finally:
         conn.close()
 
+def migrate_inspections(conn):
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(inspections)")}
+    if "phone" not in columns:
+        conn.execute("ALTER TABLE inspections ADD COLUMN phone TEXT NOT NULL DEFAULT ''")
+    if "status" not in columns:
+        conn.execute("ALTER TABLE inspections ADD COLUMN status TEXT NOT NULL DEFAULT 'new' "
+                     "CHECK(status IN ('new', 'cancelled'))")
+        # Сохраняем старые дубли в истории, оставляя первую запись активной.
+        conn.execute("""
+            UPDATE inspections SET status = 'cancelled'
+            WHERE id NOT IN (SELECT MIN(id) FROM inspections GROUP BY user_id, car_id, visit_date)
+        """)
+    conn.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS unique_new_inspection
+        ON inspections(user_id, car_id, visit_date) WHERE status = 'new'
+    """)
+
 def init_db():
     conn = open_db()
     conn.executescript(SCHEMA)
+    conn.execute("BEGIN IMMEDIATE")
+    migrate_inspections(conn)
     if conn.execute("SELECT COUNT(*) FROM cars").fetchone()[0] == 0:
         conn.executemany(
             "INSERT INTO cars (name,year,km,price,body,engine,fuel,gearbox,color,image,description)"

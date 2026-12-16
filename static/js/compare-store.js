@@ -2,41 +2,47 @@
 
 const COMPARE_KEY = "sravniauto-compare";
 const MAX_COMPARE = 3;
-const DEFAULT_COMPARE_IDS = [1, 9, 2]; // что показываем, пока пользователь ещё ничего не выбирал
+let temporaryIds = null;
 
 function getCompareIds() {
+  if (temporaryIds !== null) return [...temporaryIds];
   try {
-    const saved = localStorage.getItem(COMPARE_KEY);
-    const ids = saved === null ? null : JSON.parse(saved);
-    return Array.isArray(ids) ? ids : [...DEFAULT_COMPARE_IDS];
-  } catch (error) {
-    return [...DEFAULT_COMPARE_IDS];
+    const ids = JSON.parse(localStorage.getItem(COMPARE_KEY));
+    if (!Array.isArray(ids)) return [];
+    return [...new Set(ids)].filter(id => findCar(id)).slice(0, MAX_COMPARE);
+  } catch {
+    return [];
   }
 }
 
 function saveCompareIds(ids) {
   try {
     localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
-  } catch (error) {
-    // Браузер не дал сохранить (например, приватный режим): выбор будет жить до перезагрузки
+    temporaryIds = null;
+  } catch {
+    temporaryIds = [...ids];
   }
 }
 
-// Возвращает false, если места нет (уже выбрано максимум)
 function addToCompare(id) {
-  const ids = getCompareIds();
-
-  if (ids.includes(id)) {
-    return true;
-  }
-  if (ids.length >= MAX_COMPARE) {
-    return false;
-  }
-
-  saveCompareIds([...ids, id]);
-  return true;
+  const result = addCompareId(getCompareIds(), id, MAX_COMPARE);
+  if (result.added) saveCompareIds(result.ids);
+  return result.added;
 }
 
 function removeFromCompare(id) {
-  saveCompareIds(getCompareIds().filter((savedId) => savedId !== id));
+  saveCompareIds(getCompareIds().filter(savedId => savedId !== id));
+}
+
+// Синхронизация вкладок и восстановление страницы кнопкой «Назад».
+function watchComparison(render) {
+  window.addEventListener("storage", event => {
+    if (event.key === COMPARE_KEY || event.key === null) render();
+  });
+  window.addEventListener("pageshow", render);
+  document.getElementById("clear-compare").addEventListener("click", () => {
+    saveCompareIds([]);
+    render();
+  });
+  render();
 }

@@ -318,3 +318,12 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{
 /* 12. Выбор языка в отдельной верхней строке */
 .language-switch select{padding:.3rem .5rem}
 .language-switch label{font-weight:600}
+
+/* Кабинет и состояния элементов управления */
+main, main > *, .field, .filter fieldset {min-width:0}
+main {grid-template-columns:minmax(0,1fr)}
+.button:disabled {opacity:.55;cursor:not-allowed}
+.auth summary {cursor:pointer;font-size:1.15rem;font-weight:600;margin-bottom:.75rem}
+.message {padding:.75rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.user-text {white-space:pre-wrap;overflow-wrap:anywhere}
+.filter .field {align-self:end}

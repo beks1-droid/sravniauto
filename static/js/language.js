@@ -114,10 +114,10 @@ Object.assign(TEXT.en, {
   "Экономичный дизельный седан. Большой пробег, цена отражает это.":"An economical diesel sedan. It has high mileage, reflected in the price.",
   "Надёжный семейный кроссовер, сервисная книжка на руках.":"A dependable family crossover with a service book.",
   "Просторный семиместный кроссовер в хорошем состоянии.":"A spacious seven-seat crossover in good condition.",
-  "Компактный кроссовер для города. Фото примерное.":"A compact city crossover. The photo is illustrative.",
-  "Просторный кроссовер с богатой комплектацией. Фото примерное.":"A spacious crossover with a generous equipment package. The photo is illustrative.",
-  "Кроссовер с динамичным двигателем и аккуратным салоном. Фото примерное.":"A crossover with a responsive engine and a tidy interior. The photo is illustrative.",
-  "1.4 TSI, 150 л.с.":"1.4 TSI, 150 hp", "1.4 TSI, 100 л.с.":"1.4 TSI, 100 hp", "1.4 TSI, 107 л.с.":"1.4 TSI, 107 hp", "1.6, 114 л.с.":"1.6, 114 hp", "1.6 TSI, 106 л.с.":"1.6, 106 hp", "2.5, 181 л.с.":"2.5, 181 hp", "2.0, 150 л.с.":"2.0, 150 hp", "2.0, 144 л.с.":"2.0, 144 hp", "2.0 дизель, 184 л.с.":"2.0 diesel, 184 hp", "2.0, 146 л.с.":"2.0, 146 hp", "1.4 TSI, 125 л.с.":"1.4 TSI, 125 hp", "1.6, 121 л.с.":"1.6, 121 hp"
+  "Компактный кроссовер для города.":"A compact city crossover.",
+  "Просторный кроссовер с богатой комплектацией.":"A spacious crossover with a generous equipment package.",
+  "Кроссовер с динамичным двигателем и аккуратным салоном.":"A crossover with a responsive engine and a tidy interior.",
+  "1.4 TSI, 150 л.с.":"1.4 TSI, 150 hp", "1.4 TSI, 100 л.с.":"1.4 TSI, 100 hp", "1.4 TSI, 107 л.с.":"1.4 TSI, 107 hp", "1.6, 114 л.с.":"1.6, 114 hp", "1.6, 106 л.с.":"1.6, 106 hp", "2.5, 181 л.с.":"2.5, 181 hp", "2.0, 150 л.с.":"2.0, 150 hp", "2.0, 144 л.с.":"2.0, 144 hp", "2.0 дизель, 184 л.с.":"2.0 diesel, 184 hp", "2.0, 146 л.с.":"2.0, 146 hp", "1.4 TSI, 125 л.с.":"1.4 TSI, 125 hp", "1.6, 121 л.с.":"1.6, 121 hp"
 });
 Object.assign(TEXT.fr, {
   "Skoda Octavia 2017 года в отличном состоянии. По кузову не гнилая, пороги целые, дно не варилось. Один владелец по ПТС. Стоит саббуфер и усилок. Торг у капота.":"Skoda Octavia 2017 en excellent état. Carrosserie sans rouille, bas de caisse intacts et plancher jamais soudé. Un seul propriétaire. Caisson de basses et amplificateur installés. Prix à négocier sur place.",
@@ -134,10 +134,48 @@ Object.assign(TEXT.fr, {
   "Экономичный дизельный седан. Большой пробег, цена отражает это.":"Berline diesel économique. Le kilométrage élevé est pris en compte dans le prix.",
   "Надёжный семейный кроссовер, сервисная книжка на руках.":"SUV familial fiable, carnet d’entretien disponible.",
   "Просторный семиместный кроссовер в хорошем состоянии.":"SUV spacieux de sept places en bon état.",
-  "Компактный кроссовер для города. Фото примерное.":"SUV compact pour la ville. Photo non contractuelle.",
-  "Просторный кроссовер с богатой комплектацией. Фото примерное.":"SUV spacieux avec de nombreux équipements. Photo non contractuelle.",
-  "Кроссовер с динамичным двигателем и аккуратным салоном. Фото примерное.":"SUV avec moteur dynamique et intérieur soigné. Photo non contractuelle.",
-  "1.4 TSI, 150 л.с.":"1.4 TSI, 150 ch", "1.4 TSI, 100 л.с.":"1.4 TSI, 100 ch", "1.4 TSI, 107 л.с.":"1.4 TSI, 107 ch", "1.6, 114 л.с.":"1.6, 114 ch", "1.6 TSI, 106 л.с.":"1.6, 106 ch", "2.5, 181 л.с.":"2.5, 181 ch", "2.0, 150 л.с.":"2.0, 150 ch", "2.0, 144 л.с.":"2.0, 144 ch", "2.0 дизель, 184 л.с.":"2.0 diesel, 184 ch", "2.0, 146 л.с.":"2.0, 146 ch", "1.4 TSI, 125 л.с.":"1.4 TSI, 125 ch", "1.6, 121 л.с.":"1.6, 121 ch"
+  "Компактный кроссовер для города.":"SUV compact pour la ville.",
+  "Просторный кроссовер с богатой комплектацией.":"SUV spacieux avec de nombreux équipements.",
+  "Кроссовер с динамичным двигателем и аккуратным салоном.":"SUV avec moteur dynamique et intérieur soigné.",
+  "1.4 TSI, 150 л.с.":"1.4 TSI, 150 ch", "1.4 TSI, 100 л.с.":"1.4 TSI, 100 ch", "1.4 TSI, 107 л.с.":"1.4 TSI, 107 ch", "1.6, 114 л.с.":"1.6, 114 ch", "1.6, 106 л.с.":"1.6, 106 ch", "2.5, 181 л.с.":"2.5, 181 ch", "2.0, 150 л.с.":"2.0, 150 ch", "2.0, 144 л.с.":"2.0, 144 ch", "2.0 дизель, 184 л.с.":"2.0 diesel, 184 ch", "2.0, 146 л.с.":"2.0, 146 ch", "1.4 TSI, 125 л.с.":"1.4 TSI, 125 ch", "1.6, 121 л.с.":"1.6, 121 ch"
+});
+
+// Тексты форм и кабинета. Введённые пользователем сообщения не переводятся.
+Object.assign(TEXT.en, {
+  "Название автомобиля": "Car name", "Найдено автомобилей:": "Cars found:",
+  "Очистить сравнение": "Clear comparison", "Дата осмотра (МСК)": "Inspection date (Moscow time)",
+  "Телефон": "Phone", "Статус": "Status", "Новая": "New", "Отменена": "Cancelled",
+  "Введите телефон в формате +7 (999) 123-45-67": "Enter a phone number, e.g. +7 (999) 123-45-67",
+  "Вы уже записаны на осмотр этого автомобиля на эту дату": "You already booked this car for that date.",
+  "Имя:": "Name:", "Выйти в этом браузере": "Sign out in this browser",
+  "Сменить пароль": "Change password", "Текущий пароль": "Current password",
+  "Новый пароль (от 8 символов)": "New password (at least 8 characters)", "Сохранить пароль": "Save password",
+  "После смены пароля потребуется войти заново на всех устройствах.": "Changing your password signs you out on all devices.",
+  "Неверный текущий пароль": "Incorrect current password",
+  "Новый пароль должен отличаться от текущего": "Choose a password different from your current one.",
+  "Войдите заново": "Please sign in again", "Пароль изменён. Войдите с новым паролем.": "Password changed. Sign in with your new password.",
+  "Мои обращения": "My messages", "Обращений пока нет.": "No messages yet.",
+  "Чтобы видеть обращение в кабинете, войдите до отправки.": "Sign in before sending to see this message in your account.",
+  "Сообщение принято.": "Message received.", "Сообщение должно содержать от 10 до 2000 символов": "Write between 10 and 2,000 characters.",
+  "Цвет": "Color", "л.с.": "hp"
+});
+Object.assign(TEXT.fr, {
+  "Название автомобиля": "Nom du véhicule", "Найдено автомобилей:": "Voitures trouvées :",
+  "Очистить сравнение": "Effacer la comparaison", "Дата осмотра (МСК)": "Date de visite (heure de Moscou)",
+  "Телефон": "Téléphone", "Статус": "Statut", "Новая": "Nouvelle", "Отменена": "Annulée",
+  "Введите телефон в формате +7 (999) 123-45-67": "Saisissez un numéro, par exemple +7 (999) 123-45-67",
+  "Вы уже записаны на осмотр этого автомобиля на эту дату": "Vous avez déjà réservé cette voiture pour cette date.",
+  "Имя:": "Nom :", "Выйти в этом браузере": "Se déconnecter sur ce navigateur",
+  "Сменить пароль": "Changer le mot de passe", "Текущий пароль": "Mot de passe actuel",
+  "Новый пароль (от 8 символов)": "Nouveau mot de passe (8 caractères minimum)", "Сохранить пароль": "Enregistrer le mot de passe",
+  "После смены пароля потребуется войти заново на всех устройствах.": "Vous devrez vous reconnecter sur tous vos appareils.",
+  "Неверный текущий пароль": "Mot de passe actuel incorrect",
+  "Новый пароль должен отличаться от текущего": "Choisissez un mot de passe différent du précédent.",
+  "Войдите заново": "Veuillez vous reconnecter", "Пароль изменён. Войдите с новым паролем.": "Mot de passe modifié. Connectez-vous avec le nouveau mot de passe.",
+  "Мои обращения": "Mes messages", "Обращений пока нет.": "Aucun message pour le moment.",
+  "Чтобы видеть обращение в кабинете, войдите до отправки.": "Connectez-vous avant l’envoi pour retrouver le message dans votre compte.",
+  "Сообщение принято.": "Message reçu.", "Сообщение должно содержать от 10 до 2000 символов": "Écrivez entre 10 et 2 000 caractères.",
+  "Цвет": "Couleur", "л.с.": "ch"
 });
 
 const languages = {
@@ -155,7 +193,7 @@ const ownTextUpdates = new WeakSet();
 function readSavedLanguage() {
   try {
     const saved = localStorage.getItem(LANGUAGE_KEY);
-    return languages && languages[saved] ? saved : "ru";
+    return Object.hasOwn(languages, saved) ? saved : "ru";
   } catch (error) { return "ru"; }
 }
 
@@ -171,7 +209,8 @@ function translate(value, lang) {
   const trailing = value.match(/\s*$/)[0];
   const text = value.trim();
   const dict = TEXT[lang] || {};
-  if (dict[text]) return leading + dict[text] + trailing;
+  if (Object.hasOwn(dict, text)) return leading + dict[text] + trailing;
+  if (Object.hasOwn(dict, value)) return dict[value];
   const heroMatch = text.match(/^В каталоге\s+(\d+) проверенных машин\. Отфильтруйте по цене, сравните две-три модели в одной таблице и выберите подходящую\.$/);
   if (heroMatch) return leading + (lang === "en" ? `Browse ${heroMatch[1]} inspected cars. Filter by price and compare up to three models side by side.` : `Découvrez ${heroMatch[1]} voitures vérifiées. Filtrez par prix et comparez jusqu’à trois modèles côte à côte.`) + trailing;
   const imageMatch = text.match(/^(.+) (\d{4}) года, (.+) (.+)$/);
@@ -216,6 +255,7 @@ function sourceForText(node) {
 }
 
 function translateTextNode(node) {
+  if (node.parentElement?.closest('[translate="no"]')) return;
   const source = sourceForText(node);
   const translated = translate(source, currentLanguage);
   lastRenderedText.set(node, translated);
@@ -292,4 +332,3 @@ pageObserver.observe(document.documentElement, {
 currentLanguage = readSavedLanguage();
 languageSelect.value = currentLanguage;
 applyPageLanguage();
-const languagesReady = Promise.resolve();

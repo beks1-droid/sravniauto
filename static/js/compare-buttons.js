@@ -3,6 +3,7 @@
 const compareButtons = document.querySelectorAll(".compare-toggle");
 function updateCompareButtons() {
   const ids = getCompareIds();
+  document.getElementById("clear-compare").disabled = ids.length === 0;
 
   compareButtons.forEach((button) => {
     const id = Number(button.dataset.carId);
@@ -24,10 +25,9 @@ function handleToggleClick(event) {
     return;
   }
 
-  const wasAdded = addToCompare(id);
+  addToCompare(id);
   updateCompareButtons();
-  if (!wasAdded) event.currentTarget.disabled = true;
 }
 
 compareButtons.forEach((button) => button.addEventListener("click", handleToggleClick));
-updateCompareButtons();
+watchComparison(updateCompareButtons);

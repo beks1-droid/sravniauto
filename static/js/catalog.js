@@ -1,7 +1,8 @@
-// Каталог: фильтр по бюджету, году и пробегу + сортировка без перезагрузки страницы.
+// Каталог: поиск по названию, фильтр по бюджету, году и пробегу + сортировка без перезагрузки страницы.
 // Данные для фильтра берём из атрибутов data-price, data-year, data-km у каждой карточки.
 
 const filterForm = document.querySelector("#filter-form");
+const searchInput = document.querySelector("#q");
 const budgetInput = document.querySelector("#budget");
 const yearInput = document.querySelector("#year");
 const kmInput = document.querySelector("#km");
@@ -12,6 +13,13 @@ const foundCount = document.querySelector("#found-count");
 const emptyMessage = document.querySelector("#empty-message");
 
 const allCards = Array.from(cardsContainer.querySelectorAll(".card"));
+const catalogCars = allCards.map(card => ({
+  id: Number(card.dataset.id),
+  name: card.dataset.name.toLowerCase(),
+  price: Number(card.dataset.price),
+  year: Number(card.dataset.year),
+  km: Number(card.dataset.km)
+}));
 
 // Как сравнивать две карточки при сортировке
 const sortRules = {
@@ -62,47 +70,24 @@ function readNumber(input) {
   return input.value === "" ? null : Number(input.value);
 }
 
-function cardMatches(card, filters) {
-  const price = Number(card.dataset.price);
-  const year = Number(card.dataset.year);
-  const km = Number(card.dataset.km);
-
-  if (filters.budget !== null) {
-    const budgetInRubles = window.sravniaCurrency
-      ? window.sravniaCurrency.toRub(filters.budget)
-      : filters.budget;
-    if (price > budgetInRubles) return false;
-  }
-  if (filters.year !== null && year < filters.year) {
-    return false;
-  }
-  if (filters.km !== null && km > filters.km) {
-    return false;
-  }
-  return true;
-}
-
 function applyFilter() {
   const filters = {
     budget: readNumber(budgetInput),
     year: readNumber(yearInput),
     km: readNumber(kmInput),
+    currency: window.sravniaCurrency.getCurrencyCode()
   };
+  const query = searchInput.value.trim().toLowerCase();
+  const matches = filterCars(catalogCars, filters, window.sravniaCurrency.getRates());
+  const ids = new Set(matches.filter(car => car.name.includes(query)).map(car => car.id));
 
   const sortedCards = [...allCards].sort(sortRules[sortSelect.value]);
-  let visibleCount = 0;
-
-  sortedCards.forEach((card) => {
-    cardsContainer.append(card); // append переставляет карточку на новое место
-    const isVisible = cardMatches(card, filters);
-    card.hidden = !isVisible;
-    if (isVisible) {
-      visibleCount++;
-    }
+  sortedCards.forEach(card => {
+    card.hidden = !ids.has(Number(card.dataset.id));
+    cardsContainer.append(card);
   });
-
-  foundCount.textContent = visibleCount;
-  emptyMessage.hidden = visibleCount !== 0;
+  foundCount.textContent = ids.size;
+  emptyMessage.hidden = ids.size !== 0;
 }
 
 function handleFilterSubmit(event) {
@@ -113,12 +98,19 @@ function handleFilterSubmit(event) {
   }
 }
 
-function handleReset() {
-  filterForm.reset();
+function handleReset(event) {
+  event.preventDefault();
+  searchInput.value = "";
+  sortSelect.value = "price";
+  filterRules.forEach(rule => { rule.input.value = ""; });
+  history.replaceState(null, "", "/catalog.html");
   filterRules.forEach((rule) => clearError(rule.input));
   applyFilter();
 }
 
+document.addEventListener("currencychange", () => {
+  if (validateFilter()) applyFilter();
+});
 filterForm.addEventListener("submit", handleFilterSubmit);
 sortSelect.addEventListener("change", handleFilterSubmit);
 resetButton.addEventListener("click", handleReset);

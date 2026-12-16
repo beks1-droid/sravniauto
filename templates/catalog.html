@@ -2,45 +2,52 @@
 {% block title %}Каталог автомобилей{% endblock %}
 {% block head %}
   <script src="/js/forms.js" defer></script>
-  <script src="/js/catalog.js" defer></script>
+  <script src="/js/algorithms.js" defer></script>
   <script src="/js/currency.js" defer></script>
+  <script src="/js/catalog.js" defer></script>
+  <noscript><style>.compare-toggle, #clear-compare {display:none}</style></noscript>
   <script src="/js/cars-data.js" defer></script>
   <script src="/js/compare-store.js" defer></script>
   <script src="/js/compare-buttons.js" defer></script>
 {% endblock %}
 {% block content %}
     <h1>Каталог автомобилей</h1>
-    <form class="filter" id="filter-form" action="/catalog.html" method="get" novalidate>
+    <form class="filter" id="filter-form" action="/catalog.html" method="get">
       <fieldset>
         <legend>Фильтр и сортировка</legend>
         <div class="field">
+            <label for="q">Название автомобиля</label>
+            <input type="search" id="q" name="q" value="{{ q }}">
+        </div>
+        <div class="field">
             <label id="budget-label" for="budget">Бюджет до, ₽</label>
-            <input type="number" id="budget" name="budget" min="0" step="10000">
+            <input type="number" id="budget" name="budget" min="1" max="100000000" step="any" value="{{ budget }}">
         </div>
         <div class="field"><label for="year">Год выпуска от</label>
-            <input type="number" id="year" name="year" min="1980" max="2026">
+            <input type="number" id="year" name="year" min="1980" max="2026" value="{{ year if year is not none else '' }}">
         </div>
         <div class="field"><label for="km">Пробег до, км</label>
-            <input type="number" id="km" name="km" min="0" step="1000">
+            <input type="number" id="km" name="km" min="0" max="1000000" value="{{ km if km is not none else '' }}">
         </div>
         <div class="field"><label for="sort">Сортировка</label>
-          <select id="sort" name="sort"><option value="price">По цене</option>
-              <option value="year">По году</option>
-              <option value="km">По пробегу</option>
+          <select id="sort" name="sort"><option value="price"{% if sort == "price" %} selected{% endif %}>По цене</option>
+              <option value="year"{% if sort == "year" %} selected{% endif %}>По году</option>
+              <option value="km"{% if sort == "km" %} selected{% endif %}>По пробегу</option>
           </select>
         </div>
         <div class="filter-buttons">
           <button type="submit" class="button">Показать</button>
-          <button type="button" id="reset-button" class="button button-secondary">Сбросить</button>
+          <a href="/catalog.html" id="reset-button" class="button button-secondary">Сбросить</a>
+          <button type="button" id="clear-compare" class="button button-secondary">Очистить сравнение</button>
         </div>
       </fieldset>
     </form>
-    <p aria-live="polite">Найдено автомобилей: <span id="found-count">{{ cars|length }}</span></p>
-    <p id="empty-message" class="empty" hidden>По таким условиям ничего не нашлось. Измените фильтр или нажмите «Сбросить».</p>
+    <p aria-live="polite"><span>Найдено автомобилей:</span> <span id="found-count">{{ visible|length }}</span></p>
+    <p id="empty-message" class="empty"{% if visible %} hidden{% endif %}>По таким условиям ничего не нашлось. Измените фильтр или нажмите «Сбросить».</p>
     <div class="cards">
       {% for car in cars %}
-      <article class="card" data-price="{{ car.price }}" data-year="{{ car.year }}" data-km="{{ car.km }}">
-        <img src="/cars/{{ car.image | urlencode }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400" loading="lazy">
+      <article class="card"{% if car.id not in visible %} hidden{% endif %} data-id="{{ car.id }}" data-name="{{ car.name }}" data-price="{{ car.price }}" data-year="{{ car.year }}" data-km="{{ car.km }}">
+        <img src="/cars/{{ car.image | path_segment }}" alt="{{ car.name }} {{ car.year }} года, {{ car.color }} {{ car.body }}" width="600" height="400" loading="lazy">
         <div class="card-body">
           <h2><a href="/car-{{ car.id }}.html">{{ car.name }}, {{ car.year }}</a></h2>
           <p class="meta">{{ car.km | rub }} км · {{ car.gearbox }} · {{ car.fuel }}</p>
